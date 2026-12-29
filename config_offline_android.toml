@@ -6,10 +6,10 @@ publishDir = "build_offline_android"
 disablePathToLower = true
 
 [params]
-  githubEditMePathBase = "https://github.com/vishvAsa/xnews/edit/master/content/"
-  contactLink = "https://github.com/vishvAsa/xnews/issues/new"
+  githubEditMePathBase = "https://github.com/hindutva/xnews/edit/content/"
+  contactLink = "https://github.com/hindutva/xnews/issues/new"
   env = "production"
-  # disqusShortcode = "vvasuki-site"
+  # disqusShortcode = "hindutva"
 
 [markup.goldmark.renderer]
   unsafe = true
