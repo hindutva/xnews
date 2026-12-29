@@ -1,0 +1,23 @@
+name: Build Hugo site
+
+on:
+  push:
+    branches: [ '*' ]
+  pull_request:
+    branches: [ '*' ]
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        default: 'warning'
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  transform:
+    permissions:
+      contents: write
+    uses: sanskrit-coders/sanskrit-documentation-theme-hugo/.github/workflows/reusable-hugo-site.yml@master
+    with:
+      check_changed_files: true
