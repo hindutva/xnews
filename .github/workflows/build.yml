@@ -1,0 +1,21 @@
+name: Build Hugo site
+
+on:
+  push:
+    branches: [ master, content, static_files ]
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        default: 'warning'
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  transform:
+    permissions:
+      contents: write
+    uses: sanskrit-coders/sanskrit-documentation-theme-hugo/.github/workflows/reusable-hugo-site.yml@master
+    with:
+      checkout_ref: master
